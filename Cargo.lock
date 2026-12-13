@@ -477,12 +477,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
-name = "data-url"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
-
-[[package]]
 name = "dispatch2"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -612,9 +606,9 @@ dependencies = [
 
 [[package]]
 name = "fframes"
-version = "1.3.0"
+version = "1.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24719b199dd9da6c5d8aed3fa50bd4bc89af1b3dc9e096a6472cf774634ee0c0"
+checksum = "a79150301564552d48ba227699ccbcc1e748b935e415d4395efd4a3015e967e2"
 dependencies = [
  "colored",
  "fframes-media",
@@ -630,7 +624,7 @@ dependencies = [
  "libm",
  "log",
  "lru",
- "memmap",
+ "memmap2",
  "microfft",
  "num",
  "once_cell",
@@ -651,9 +645,9 @@ dependencies = [
 
 [[package]]
 name = "fframes-media"
-version = "1.3.0"
+version = "1.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f3a62d43801d70cc28c880c9394108405c15f1c19a11e06c66c3d2363c0846f"
+checksum = "f8b67b09ccf040b631006409bf49ceffd4b2f66058358a4f53286fc7803a71bc"
 dependencies = [
  "base64 0.22.1",
  "bytemuck",
@@ -663,6 +657,8 @@ dependencies = [
  "kamadak-exif",
  "libc",
  "log",
+ "serde",
+ "serde_json",
  "ttf-parser",
  "usvgr",
  "wasm-bindgen",
@@ -672,9 +668,9 @@ dependencies = [
 
 [[package]]
 name = "fframes-media-dir-macro"
-version = "1.3.0"
+version = "1.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afa6d70f99856829586df8eaf4c7b76691b3bca6f1d70d664eab0440dd11e889"
+checksum = "c94c5ca25fb2e5e2dc006ba42dac1f386a12c908e3f36981513007dd4846250f"
 dependencies = [
  "base64 0.22.1",
  "bytemuck",
@@ -717,9 +713,9 @@ dependencies = [
 
 [[package]]
 name = "fframes_three_d"
-version = "1.3.0"
+version = "1.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ba435c282248f167baa85a37cd2241ad34f270482742c847acce52e09926657"
+checksum = "ba4ad87b47530f054305831c76f24a532c8d0fdc84f67644dc45581f3b817286"
 dependencies = [
  "base64 0.22.1",
  "bytemuck",
@@ -1360,16 +1356,6 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-
-[[package]]
-name = "memmap"
-version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6585fd95e7bb50d6cc31e20d4cf9afb4e2ba16c5846fc76793f11218da9c475b"
-dependencies = [
- "libc",
- "winapi",
-]
 
 [[package]]
 name = "memmap2"
@@ -2593,9 +2579,9 @@ dependencies = [
 
 [[package]]
 name = "svgr"
-version = "0.50.2"
+version = "0.51.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77dd17415626548d1c5632ed29d6ca53b4c2357328048c93df312f2218559a95"
+checksum = "cc62121defc5d874eb9e47acb1462b837160f64b9b68e78d8638013a0ed9f014"
 dependencies = [
  "bytemuck",
  "gif 0.13.3",
@@ -2610,9 +2596,9 @@ dependencies = [
 
 [[package]]
 name = "svgr-macro"
-version = "1.3.0"
+version = "1.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48136da9847ae3000024defa0b6f68b3f1f71d38f74ad4d5f14c08738f9d7bc0"
+checksum = "41d078fc7a0a41a0ac18bfd4239a7e130ee6b95cf4f15f366ecccec80e7f3361"
 dependencies = [
  "lazy_static",
  "proc-macro-crate",
@@ -2626,9 +2612,9 @@ dependencies = [
 
 [[package]]
 name = "svgrtypes"
-version = "0.50.2"
+version = "0.51.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0f9548deca93a15eac9ee428112a890d83483e1e17e9427ee9f2c36e0a50d24"
+checksum = "ab91e91f6c217d2fcfdda844740239d4fed8eb0ebef51cbb3fe057e716690b33"
 dependencies = [
  "kurbo",
  "proc-macro2",
@@ -2923,19 +2909,17 @@ checksum = "81e544489bf3d8ef66c953931f56617f423cd4b5494be343d9b9d3dda037b9a3"
 
 [[package]]
 name = "usvgr"
-version = "0.50.2"
+version = "0.51.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e4e01e5fa513a3607babe625eb5e59d3064016124bb70782b20c30642132860"
+checksum = "572b0eb8cc9799cdb28f7e2d4d5c560ffab1304567ab589d8b81b3041b134de1"
 dependencies = [
  "ahash",
  "base64 0.22.1",
- "data-url",
  "flate2",
  "fontdb",
  "kurbo",
  "log",
  "lru",
- "pico-args",
  "png 0.17.16",
  "quote",
  "roxmltree",
@@ -3088,9 +3072,9 @@ dependencies = [
 
 [[package]]
 name = "webvtt-parser"
-version = "1.3.0"
+version = "1.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38e0fbc428094020f967c12db944859cff2de8839db8affae0a809b87a98268f"
+checksum = "f5777e37378f1459d532ea6b064eada8d13522dd549643cffc0987271f3bfe7f"
 dependencies = [
  "nom 7.1.3",
  "nom_locate",
@@ -3254,28 +3238,6 @@ dependencies = [
  "static_assertions",
  "web-sys",
 ]
-
-[[package]]
-name = "winapi"
-version = "0.3.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
-dependencies = [
- "winapi-i686-pc-windows-gnu",
- "winapi-x86_64-pc-windows-gnu",
-]
-
-[[package]]
-name = "winapi-i686-pc-windows-gnu"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
-
-[[package]]
-name = "winapi-x86_64-pc-windows-gnu"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 
 [[package]]
 name = "windows"
